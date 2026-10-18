@@ -12,6 +12,7 @@ Sistema de gestión para un salón de peluquería y estética: agenda, clientes,
   - [`decisiones.md`](docs/decisiones.md) — decisiones cerradas, deuda anotada y lecciones de infraestructura.
   - [`roadmap.md`](docs/roadmap.md) — versiones, deuda pendiente y decisiones abiertas.
   - [`dominio.md`](docs/dominio.md) — hacia dónde va el modelo de datos. Propuesta, no algo decidido.
+  - [`historico/`](docs/historico/historico.md) — las notas de v1–v2 que vivían en la bóveda personal. Solo como historia: no deciden nada.
 - En `docs/` los enlaces son markdown relativos (`[texto](archivo.md)`), no `[[wikilinks]]`, e imágenes en `docs/_assets/`. No tocar `docs/.obsidian/` salvo que el usuario lo pida.
 
 Proyecto de aprendizaje de un estudiante de primero de DAW (base en Java, nivel básico; objetivo: empleo full-stack): el código tiene que poder entenderlo y retomarlo él. Claridad por encima de ingenio.
