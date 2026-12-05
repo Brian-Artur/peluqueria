@@ -64,8 +64,12 @@ describe("contratos de horario", () => {
     expect(esquemaDatosExcepcion.safeParse({ ...excepcion, motivo: null }).success).toBe(true);
     expect(esquemaDatosExcepcion.safeParse({ ...excepcion, motivo: "a".repeat(201) }).success).toBe(false);
     expect(esquemaDatosTemporada.safeParse({ ...temporada, nombre: "a".repeat(61) }).success).toBe(false);
-    expect(esquemaLocal.safeParse({ nombre: "a".repeat(121), zona_horaria: "Europe/Madrid" }).success).toBe(false);
-    expect(esquemaLocal.safeParse({ nombre: " ", zona_horaria: "Europe/Madrid" }).success).toBe(false);
+    const local = { nombre: "Peluquería", zona_horaria: "Europe/Madrid", maximo_semanal_min: 2400 };
+    expect(esquemaLocal.safeParse({ ...local, nombre: "a".repeat(121) }).success).toBe(false);
+    expect(esquemaLocal.safeParse({ ...local, nombre: " " }).success).toBe(false);
+    for (const maximo_semanal_min of [undefined, null, 0, 2400.5, 3601]) {
+      expect(esquemaLocal.safeParse({ ...local, maximo_semanal_min }).success).toBe(false);
+    }
     expect(esquemaDatosTemporada.safeParse({ ...temporada, activa: 1 }).success).toBe(false);
   });
 
@@ -73,7 +77,7 @@ describe("contratos de horario", () => {
     const completa = { ...temporada, id: 1, horario };
     expect(esquemaTemporada.parse(completa)).toEqual(completa);
     expect(esquemaHorarioCompleto.parse({ general: horario, temporadas: [completa], excepciones: [{ ...excepcion, id: 1 }] }).general).toEqual(horario);
-    expect(esquemaLocal.parse({ nombre: " Peluquería ", zona_horaria: "Europe/Madrid" }).nombre).toBe("Peluquería");
+    expect(esquemaLocal.parse({ nombre: " Peluquería ", zona_horaria: "Europe/Madrid", maximo_semanal_min: 2400 }).nombre).toBe("Peluquería");
     expect(esquemaDiaResuelto.safeParse({ fecha: excepcion.fecha, tramos: [], origen: "general", motivo: null, temporada_nombre: null }).success).toBe(true);
     expect(esquemaDiaResuelto.safeParse({ fecha: excepcion.fecha, tramos: [], origen: "otro", motivo: null, temporada_nombre: null }).success).toBe(false);
     expect(esquemaTemporada.safeParse({ ...completa, id: "1" }).success).toBe(false);

@@ -12,8 +12,8 @@ vi.mock("../repositories/empleadoRepository", () => ({ bloquearEmpleado: dobles.
 vi.mock("../repositories/contratoEmpleadoRepository", () => ({ consultarContratos: dobles.contratos, cerrarContrato: dobles.cerrar, insertarContrato: dobles.insertar }));
 vi.mock("./validarTutorContrato", () => ({ validarTutorContrato: dobles.tutor }));
 
-const vigente: Contrato = { id: 3, tipo: "prueba", desde: "2026-01-01", hasta: null, tutor_id: null, tutor_nombre: null, empresa: null };
-const datos = { tipo: "plantilla" as const, desde: "2026-04-01", tutor_id: null, empresa: null };
+const vigente: Contrato = { id: 3, tipo: "prueba", desde: "2026-01-01", hasta: null, tutor_id: null, tutor_nombre: null, empresa: null, jornada_semanal_min: null };
+const datos = { tipo: "plantilla" as const, desde: "2026-04-01", tutor_id: null, empresa: null, jornada_semanal_min: null };
 beforeEach(() => {
   dobles.conectar.mockResolvedValue(dobles.conexion);
   dobles.bloquear.mockResolvedValue({ id: 1, activo: true });

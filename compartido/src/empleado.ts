@@ -11,6 +11,11 @@ export const esquemaNivel = z.enum(["aprendiz", "autonomo", "experto"], {
 const esquemaFecha = z.iso.date({ error: "La fecha debe ser un día válido con formato YYYY-MM-DD" });
 const esquemaId = z.number({ error: "El id debe ser un número" })
   .int("El id debe ser entero").positive("El id debe ser positivo");
+// Minutos por semana (2400 = 40 h). El tope de 60 h solo frena errores de tecleo, no es una regla laboral.
+// Lo comparten la jornada del contrato y el máximo semanal del local.
+export const esquemaMinutosSemanales = z.number({ error: "Las horas semanales deben ser un número de minutos" })
+  .int("Las horas semanales deben ser un número entero de minutos").positive("Las horas semanales deben ser positivas")
+  .max(3600, "Las horas semanales no pueden superar las 60");
 
 export const esquemaContrato = z.object({
   id: esquemaId,
@@ -20,6 +25,7 @@ export const esquemaContrato = z.object({
   tutor_id: esquemaId.nullable(),
   tutor_nombre: z.string().nullable(),
   empresa: z.string().nullable(),
+  jornada_semanal_min: esquemaMinutosSemanales.nullable(),
 });
 
 export const esquemaCompetencia = z.object({
@@ -59,6 +65,7 @@ export const esquemaNuevoContrato = z.object({
   empresa: z.string({ error: "La empresa debe ser un texto" }).trim()
     .max(120, "La empresa no puede superar los 120 caracteres")
     .nullable().optional().transform((valor) => valor || null),
+  jornada_semanal_min: esquemaMinutosSemanales.nullable().optional().transform((valor) => valor ?? null),
 }, { error: "Los datos del contrato deben ser un objeto" }).superRefine((datos, contexto) => {
   if (datos.tipo === "externo" && datos.empresa === null) {
     contexto.addIssue({ code: "custom", path: ["empresa"], message: "La empresa es obligatoria para un contrato externo" });

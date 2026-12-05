@@ -78,6 +78,30 @@ export const esquemaDiaTurnoResuelto = z.object({
   motivo: z.string().nullable(),
 });
 
+// Avisar de un turno fuera del horario del local no es personal: lo ve cualquiera que vea ese turno.
+export const esquemaDiaTurnoSemana = esquemaDiaTurnoResuelto.extend({ fuera_de_horario: z.boolean() });
+
+// Jornada y posibles horas extra: solo para quien gestiona turnos (permiso turnos:gestionar).
+export const esquemaHorasSemana = z.object({
+  minutos: z.number().int().nonnegative(),
+  jornada_semanal_min: z.number().int().positive().nullable(),
+  maximo_semanal_min: z.number().int().positive(),
+  supera_jornada: z.boolean(),
+  supera_maximo: z.boolean(),
+});
+
+export const esquemaEmpleadoSemanaTurnos = z.object({
+  empleado_id: esquemaId,
+  nombre: z.string(),
+  dias: z.array(esquemaDiaTurnoSemana).length(7),
+  horas: esquemaHorasSemana.nullable(),
+});
+
+export const esquemaSemanaTurnos = z.object({
+  desde: esquemaFechaHorario,
+  empleados: z.array(esquemaEmpleadoSemanaTurnos),
+});
+
 export type TramoTurno = z.infer<typeof esquemaTramoTurno>;
 export type SemanasCiclo = z.infer<typeof esquemaSemanasCiclo>;
 export type DiaTurno = z.infer<typeof esquemaDiaTurno>;
@@ -87,3 +111,7 @@ export type DatosExcepcionTurno = z.infer<typeof esquemaDatosExcepcionTurno>;
 export type ExcepcionTurno = z.infer<typeof esquemaExcepcionTurno>;
 export type TurnosEmpleado = z.infer<typeof esquemaTurnosEmpleado>;
 export type DiaTurnoResuelto = z.infer<typeof esquemaDiaTurnoResuelto>;
+export type DiaTurnoSemana = z.infer<typeof esquemaDiaTurnoSemana>;
+export type HorasSemana = z.infer<typeof esquemaHorasSemana>;
+export type EmpleadoSemanaTurnos = z.infer<typeof esquemaEmpleadoSemanaTurnos>;
+export type SemanaTurnos = z.infer<typeof esquemaSemanaTurnos>;

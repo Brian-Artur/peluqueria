@@ -8,7 +8,7 @@ afterEach(() => vi.resetAllMocks());
 
 describe("obtener local", () => {
   it("devuelve los datos guardados", async () => {
-    const local = { nombre: "Peluquería", zona_horaria: "Europe/Madrid" };
+    const local = { nombre: "Peluquería", zona_horaria: "Europe/Madrid", maximo_semanal_min: 2400 };
     consultar.mockResolvedValue(local);
     await expect(obtenerLocal()).resolves.toEqual(local);
   });

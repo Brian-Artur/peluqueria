@@ -5,7 +5,7 @@ import { ErrorConflicto, ErrorNoEncontrado } from "../errores";
 const { actualizar } = vi.hoisted(() => ({ actualizar: vi.fn() }));
 vi.mock("../repositories/actualizarLocal", () => ({ actualizarLocal: actualizar }));
 afterEach(() => vi.resetAllMocks());
-const datos = { nombre: "Peluquería", zona_horaria: "Europe/Madrid" };
+const datos = { nombre: "Peluquería", zona_horaria: "Europe/Madrid", maximo_semanal_min: 2400 };
 
 describe("editar local", () => {
   it("guarda una zona horaria válida", async () => {

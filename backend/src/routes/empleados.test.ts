@@ -44,7 +44,7 @@ function solicitar(metodo: string, url: string, cuerpo?: unknown, rol?: Rol): Pr
 }
 
 const datos = { nombre: "Ana", telefono: null, email: null };
-const contrato = { tipo: "plantilla", desde: "2026-10-14", tutor_id: null, empresa: null };
+const contrato = { tipo: "plantilla", desde: "2026-10-14", tutor_id: null, empresa: null, jornada_semanal_min: null };
 const alta = { ...datos, contrato };
 const competencias = [{ servicio_id: 1, nivel: "experto" }];
 const lecturas: [string, string, unknown][] = [

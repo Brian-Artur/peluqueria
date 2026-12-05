@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { esquemaMinutosSemanales } from "./empleado";
 
 export const esquemaFechaHorario = z.iso.date({ error: "La fecha debe ser un día válido con formato YYYY-MM-DD" });
 export const esquemaHora = z.string().regex(
@@ -54,6 +55,8 @@ export const esquemaExcepcion = esquemaDatosExcepcion.safeExtend({ id: z.number(
 export const esquemaLocal = z.object({
   nombre: z.string().trim().min(1, "El nombre es obligatorio").max(120),
   zona_horaria: z.string().min(1).max(64),
+  // Por encima de este total semanal los turnos avisan, aunque el contrato no tenga jornada.
+  maximo_semanal_min: esquemaMinutosSemanales,
 });
 
 export const esquemaHorarioCompleto = z.object({

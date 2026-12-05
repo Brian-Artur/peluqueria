@@ -4,7 +4,7 @@ import {
   esquemaEmpleadoResumen, esquemaNivel, esquemaNuevoContrato, esquemaTipoContrato,
 } from "./empleado";
 
-const contrato = { tipo: "plantilla", desde: "2026-10-14", tutor_id: null, empresa: null };
+const contrato = { tipo: "plantilla", desde: "2026-10-14", tutor_id: null, empresa: null, jornada_semanal_min: null };
 const datos = { nombre: "Ana", telefono: null, email: null };
 
 describe("contratos HTTP de empleados", () => {
@@ -52,6 +52,14 @@ describe("contratos HTTP de empleados", () => {
     expect(esquemaBaja.parse({ fecha: "2028-02-29" })).toEqual({ fecha: "2028-02-29" });
     expect(esquemaNuevoContrato.parse({ tipo: "prueba", desde: "2026-03-29" }))
       .toEqual({ ...contrato, tipo: "prueba", desde: "2026-03-29" });
+  });
+
+  it("admite una jornada en minutos enteros y la deja vacía si no llega", () => {
+    expect(esquemaNuevoContrato.parse({ ...contrato, jornada_semanal_min: 2250 }).jornada_semanal_min).toBe(2250);
+    expect(esquemaNuevoContrato.parse({ tipo: "externo", desde: "2026-03-29", empresa: "Láser" }).jornada_semanal_min).toBeNull();
+    for (const jornada_semanal_min of [0, -60, 37.5, 3601, "2400"]) {
+      expect(esquemaNuevoContrato.safeParse({ ...contrato, jornada_semanal_min }).success).toBe(false);
+    }
   });
 
   it("exige empresa solo en externos y tutor solo en prácticas", () => {

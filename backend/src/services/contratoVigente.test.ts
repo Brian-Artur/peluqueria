@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { ErrorConflicto } from "../errores";
 import { contratoVigente } from "./contratoVigente";
 
-const contrato: Contrato = { id: 1, tipo: "plantilla", desde: "2026-01-01", hasta: null, tutor_id: null, tutor_nombre: null, empresa: null };
+const contrato: Contrato = { id: 1, tipo: "plantilla", desde: "2026-01-01", hasta: null, tutor_id: null, tutor_nombre: null, empresa: null, jornada_semanal_min: null };
 
 describe("encontrar el único contrato vigente", () => {
   it("devuelve null sin vigente, o el único contrato sin hasta", () => {

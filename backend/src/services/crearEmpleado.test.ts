@@ -19,7 +19,7 @@ afterEach(() => vi.resetAllMocks());
 
 const datos = {
   nombre: "Ana", telefono: null, email: null, usuario_id: 2,
-  contrato: { tipo: "practicas" as const, desde: "2026-10-01", tutor_id: 1, empresa: null },
+  contrato: { tipo: "practicas" as const, desde: "2026-10-01", tutor_id: 1, empresa: null, jornada_semanal_min: null },
 };
 
 describe("crear empleado con primer contrato", () => {

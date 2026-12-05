@@ -8,7 +8,8 @@ export async function consultarContratos(empleadoId: number, conexion?: Connecti
   // DATE_FORMAT conserva días civiles como texto, sin conversión de zona horaria del pool.
   const [filas] = await (conexion ?? pool).query<FilaContrato[]>(
     `SELECT c.id, c.tipo, DATE_FORMAT(c.desde, '%Y-%m-%d') AS desde,
-      DATE_FORMAT(c.hasta, '%Y-%m-%d') AS hasta, c.tutor_id, t.nombre AS tutor_nombre, c.empresa
+      DATE_FORMAT(c.hasta, '%Y-%m-%d') AS hasta, c.tutor_id, t.nombre AS tutor_nombre, c.empresa,
+      c.jornada_semanal_min
       FROM contrato_empleado c LEFT JOIN empleado t ON t.id = c.tutor_id
       WHERE c.empleado_id = ? ORDER BY c.desde DESC, c.id DESC`, [empleadoId]
   );
@@ -17,8 +18,8 @@ export async function consultarContratos(empleadoId: number, conexion?: Connecti
 
 export async function insertarContrato(empleadoId: number, datos: NuevoContrato, conexion: Connection): Promise<number> {
   const [resultado] = await conexion.query<ResultSetHeader>(
-    "INSERT INTO contrato_empleado (empleado_id, tipo, desde, tutor_id, empresa) VALUES (?, ?, ?, ?, ?)",
-    [empleadoId, datos.tipo, datos.desde, datos.tutor_id, datos.empresa]
+    "INSERT INTO contrato_empleado (empleado_id, tipo, desde, tutor_id, empresa, jornada_semanal_min) VALUES (?, ?, ?, ?, ?, ?)",
+    [empleadoId, datos.tipo, datos.desde, datos.tutor_id, datos.empresa, datos.jornada_semanal_min]
   );
   return resultado.insertId;
 }

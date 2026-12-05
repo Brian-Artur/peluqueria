@@ -6,7 +6,7 @@ import { ErrorConflicto, ErrorNoEncontrado } from "../errores";
 const { ejecutar } = vi.hoisted(() => ({ ejecutar: vi.fn() }));
 vi.mock("../services/editarLocal", () => ({ editarLocal: ejecutar }));
 afterEach(() => vi.resetAllMocks());
-const datos = { nombre: "Peluquería", zona_horaria: "Europe/Madrid" };
+const datos = { nombre: "Peluquería", zona_horaria: "Europe/Madrid", maximo_semanal_min: 2400 };
 
 describe("PUT /local", () => {
   it("sin sesión da 401 sin ejecutar el caso de uso", async () => {

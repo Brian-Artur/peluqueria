@@ -70,13 +70,14 @@ SET @clara = (SELECT id FROM empleado WHERE nombre = 'Clara Gil');
 SET @diego = (SELECT id FROM empleado WHERE nombre = 'Diego Vega');
 SET @elena = (SELECT id FROM empleado WHERE nombre = 'Elena Ruiz');
 
-INSERT INTO contrato_empleado (empleado_id, tipo, desde, hasta, tutor_id, empresa) VALUES
-  (@ana, 'plantilla', '2025-01-01', NULL, NULL, NULL),
-  (@beatriz, 'prueba', '2026-01-01', '2026-03-31', NULL, NULL),
-  (@beatriz, 'plantilla', '2026-04-01', NULL, NULL, NULL),
-  (@clara, 'practicas', '2026-09-01', NULL, @ana, NULL),
-  (@diego, 'externo', '2026-02-01', NULL, NULL, 'Láser Demo'),
-  (@elena, 'plantilla', '2025-02-01', '2026-08-31', NULL, NULL);
+-- jornada_semanal_min: 2400 = 40 h, 2250 = 37,5 h, 1200 = 20 h; el externo no tiene.
+INSERT INTO contrato_empleado (empleado_id, tipo, desde, hasta, tutor_id, empresa, jornada_semanal_min) VALUES
+  (@ana, 'plantilla', '2025-01-01', NULL, NULL, NULL, 2400),
+  (@beatriz, 'prueba', '2026-01-01', '2026-03-31', NULL, NULL, 2400),
+  (@beatriz, 'plantilla', '2026-04-01', NULL, NULL, NULL, 2250),
+  (@clara, 'practicas', '2026-09-01', NULL, @ana, NULL, 1200),
+  (@diego, 'externo', '2026-02-01', NULL, NULL, 'Láser Demo', NULL),
+  (@elena, 'plantilla', '2025-02-01', '2026-08-31', NULL, NULL, 2400);
 
 SET @corte = (SELECT id FROM servicio WHERE nombre = 'Corte de pelo');
 SET @manicura = (SELECT id FROM servicio WHERE nombre = 'Manicura');
