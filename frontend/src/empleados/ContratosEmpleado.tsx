@@ -3,8 +3,9 @@ import { esquemaBaja, esquemaNuevoContrato, type Baja, type Empleado, type Emple
 import { esAbortada, mensajeDeError } from "../peticion";
 import { useSesion } from "../sesion/useSesion";
 import CamposContrato from "./CamposContrato";
-import { datosContrato, type FormularioContrato } from "./datosContrato";
+import { contratoVacio, datosContrato, type FormularioContrato } from "./datosContrato";
 import { formatearFecha } from "./formatearFecha";
+import { minutosAHoras } from "../horasSemanales";
 import { textosContrato } from "./textos";
 import styles from "./ContratosEmpleado.module.css";
 
@@ -20,7 +21,7 @@ export default function ContratosEmpleado({ empleado, empleados, ocupado, onCont
   const prefijo = useId();
   const [nuevo, setNuevo] = useState(false);
   const [baja, setBaja] = useState(false);
-  const [contrato, setContrato] = useState<FormularioContrato>({ tipo: "plantilla", desde: "", tutor_id: "", empresa: "" });
+  const [contrato, setContrato] = useState<FormularioContrato>(contratoVacio);
   const [fecha, setFecha] = useState("");
   const [errorContrato, setErrorContrato] = useState<string | null>(null);
   const [errorBaja, setErrorBaja] = useState<string | null>(null);
@@ -75,6 +76,7 @@ export default function ContratosEmpleado({ empleado, empleados, ocupado, onCont
           <p>{formatearFecha(etapa.desde)} – {etapa.hasta === null ? "vigente" : formatearFecha(etapa.hasta)}</p>
           {etapa.tutor_nombre !== null && <p>Tutor: {etapa.tutor_nombre}</p>}
           {etapa.empresa !== null && <p>Empresa: {etapa.empresa}</p>}
+          {etapa.jornada_semanal_min !== null && <p>Jornada: {minutosAHoras(etapa.jornada_semanal_min)} h semanales</p>}
         </li>)}
       </ul>
       {puedeGestionar && <>

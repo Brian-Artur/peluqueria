@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "peluqueria-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--prefix", "frontend", "--", "--port", "5181", "--strictPort", "--host", "127.0.0.1"],
+      "port": 5181
+    }
+  ]
+}

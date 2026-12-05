@@ -7,7 +7,7 @@ import CampoTelefono from "../clientes/CampoTelefono";
 import { esAbortada, mensajeDeError } from "../peticion";
 import { useSesion } from "../sesion/useSesion";
 import CamposContrato from "./CamposContrato";
-import { datosContrato, type FormularioContrato } from "./datosContrato";
+import { contratoVacio, datosContrato, type FormularioContrato } from "./datosContrato";
 import styles from "./DatosEmpleado.module.css";
 
 type Props = {
@@ -30,7 +30,7 @@ export default function DatosEmpleado({ empleado, empleados, usuarios, errorUsua
   const [telefono, setTelefono] = useState(() => separarTelefono(empleado?.telefono ?? "").nacional);
   const [email, setEmail] = useState(empleado?.email ?? "");
   const [usuarioId, setUsuarioId] = useState(empleado?.usuario_id?.toString() ?? "");
-  const [contrato, setContrato] = useState<FormularioContrato>({ tipo: "plantilla", desde: "", tutor_id: "", empresa: "" });
+  const [contrato, setContrato] = useState<FormularioContrato>(contratoVacio);
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
 

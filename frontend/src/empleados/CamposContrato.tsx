@@ -37,6 +37,9 @@ export default function CamposContrato({ valor, empleados, empleadoId, onCambiar
         <input id={`${prefijo}-empresa`} className={styles.campo} value={valor.empresa} required
           onChange={(evento) => onCambiar({ ...valor, empresa: evento.target.value })} />
       </>}
+      <label htmlFor={`${prefijo}-jornada`}>Jornada semanal en horas (opcional)</label>
+      <input id={`${prefijo}-jornada`} className={styles.campo} value={valor.jornada_horas} placeholder="40" inputMode="decimal"
+        onChange={(evento) => onCambiar({ ...valor, jornada_horas: evento.target.value })} />
     </div>
   );
 }

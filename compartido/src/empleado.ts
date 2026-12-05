@@ -13,8 +13,8 @@ const esquemaId = z.number({ error: "El id debe ser un número" })
   .int("El id debe ser entero").positive("El id debe ser positivo");
 // Minutos por semana (2400 = 40 h). El tope de 60 h solo frena errores de tecleo, no es una regla laboral.
 // Lo comparten la jornada del contrato y el máximo semanal del local.
-export const esquemaMinutosSemanales = z.number({ error: "Las horas semanales deben ser un número de minutos" })
-  .int("Las horas semanales deben ser un número entero de minutos").positive("Las horas semanales deben ser positivas")
+export const esquemaMinutosSemanales = z.number({ error: "Las horas semanales deben ser un número" })
+  .int("Las horas semanales deben ir en minutos enteros").positive("Las horas semanales deben ser positivas")
   .max(3600, "Las horas semanales no pueden superar las 60");
 
 export const esquemaContrato = z.object({
