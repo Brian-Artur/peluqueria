@@ -127,6 +127,8 @@ Se deciden de una en una, cuando toque.
 | ¿Alguien en prácticas puede hacer algún servicio sin tutor? | v6.1 |
 | Arrastrar citas: confirmar dnd-kit | v6.7 |
 | Plano: SVG a mano + dnd-kit, o React Flow | v4.8 |
+| **Registro de jornada (fichaje)**: obligatorio en España; incluye que el empleado marque entradas, salidas y pausas. No está en el roadmap: ¿en qué versión va? | Al cerrar v4.5 |
+| **Horas extra**: cuáles lo son sale de comparar horas reales (fichaje) con la jornada del contrato; pagarlas más o compensarlas con descanso, según convenio, es de nóminas (v8). | Con el fichaje |
 | ¿Adelantar los asistentes (v9) justo detrás del motor (v6), antes de dinero y gestoría? | Al cerrar v6 |
 | Cita del asistente: ¿queda `solicitada` hasta que la confirme el personal, o el sí del cliente basta para reservarla? | v9.0 |
 | Orden de canales: ¿Telegram como prototipo o directamente WhatsApp? ¿Chat web propio? | v9.0 |
