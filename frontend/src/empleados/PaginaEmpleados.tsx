@@ -15,6 +15,7 @@ import ContratosEmpleado from "./ContratosEmpleado";
 import CompetenciasEmpleado from "./CompetenciasEmpleado";
 import TiemposEmpleado from "./TiemposEmpleado";
 import ListaEmpleados from "./ListaEmpleados";
+import TurnosEmpleado from "../turnos/TurnosEmpleado";
 import styles from "./PaginaEmpleados.module.css";
 
 type Props = { nuevo?: boolean };
@@ -39,6 +40,7 @@ export default function PaginaEmpleados({ nuevo = false }: Props): ReactElement 
   const puedeEnlazar = puede("usuarios:gestionar");
   const puedeVerTiempos = puede("rendimiento:ver");
   const puedeGestionarTiempos = puede("rendimiento:gestionar");
+  const puedeGestionarTurnos = puede("turnos:gestionar");
   const { id } = useParams<{ id: string }>();
   const navegar = useNavigate();
   const [empleados, setEmpleados] = useState<EmpleadoResumen[]>([]);
@@ -271,6 +273,7 @@ export default function PaginaEmpleados({ nuevo = false }: Props): ReactElement 
         <DatosEmpleado empleado={empleado} empleados={empleados} usuarios={usuarios} errorUsuarios={errorUsuarios}
           ocupado={bloqueado} onCrear={crear} onGuardar={guardarDatos} />
         <ContratosEmpleado empleado={empleado} empleados={empleados} ocupado={bloqueado} onContrato={nuevoContrato} onBaja={darDeBaja} />
+        {puedeGestionarTurnos && <TurnosEmpleado empleadoId={empleado.id} />}
         {servicios === null ? <p className={styles.ayuda}>Las competencias necesitan el catálogo de servicios.</p> :
           <CompetenciasEmpleado empleado={empleado} servicios={servicios} ocupado={bloqueado} onGuardar={guardarCompetencias} />}
         {seccionTiempos}
