@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const esquemaFechaHorario = z.iso.date({ error: "La fecha debe ser un día válido con formato YYYY-MM-DD" });
-const esquemaHora = z.string().regex(
+export const esquemaHora = z.string().regex(
   /^(?:[01]\d|2[0-3]):[0-5][05]$/,
   "La hora debe tener formato HH:MM y ser múltiplo de 5 minutos",
 );

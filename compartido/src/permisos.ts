@@ -15,6 +15,9 @@ export const esquemaPermiso = z.enum([
   "rendimiento:ver",
   "rendimiento:gestionar",
   "local:gestionar",
+  "turnos:ver",
+  "turnos:ver_todos",
+  "turnos:gestionar",
 ]);
 
 export type Permiso = z.infer<typeof esquemaPermiso>;
@@ -35,6 +38,10 @@ export const rolesPorPermiso: Record<Permiso, Rol[]> = {
   "rendimiento:ver": ["admin", "encargado"],
   "rendimiento:gestionar": ["admin", "encargado"],
   "local:gestionar": ["admin", "encargado"],
+  // Sin ver_todos, el backend solo devuelve el turno del empleado enlazado al usuario.
+  "turnos:ver": ["admin", "encargado", "recepcion", "empleado"],
+  "turnos:ver_todos": ["admin", "encargado", "recepcion"],
+  "turnos:gestionar": ["admin", "encargado"],
 };
 
 export function puede(rol: Rol, permiso: Permiso): boolean {

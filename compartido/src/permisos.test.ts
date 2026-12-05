@@ -5,12 +5,13 @@ import { esquemaPermiso, rolesPorPermiso, puede } from "./permisos";
 describe("la tabla completa de roles y permisos", () => {
   // Orden: ver citas, gestionar citas, completar citas, ver clientes,
   // gestionar clientes, gestionar servicios, gestionar usuarios, cambiar la propia contraseña,
-  // ver empleados, gestionar empleados, ver rendimiento, gestionar rendimiento y gestionar el local.
+  // ver empleados, gestionar empleados, ver rendimiento, gestionar rendimiento, gestionar el local,
+  // ver turnos (propio), ver turnos de todos y gestionar turnos.
   const esperados: Record<Rol, boolean[]> = {
-    admin: [true, true, true, true, true, true, true, true, true, true, true, true, true],
-    encargado: [true, true, true, true, true, true, false, true, true, true, true, true, true],
-    recepcion: [true, true, true, true, true, false, false, true, true, false, false, false, false],
-    empleado: [true, false, true, true, false, false, false, true, false, false, false, false, false],
+    admin: [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    encargado: [true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true],
+    recepcion: [true, true, true, true, true, false, false, true, true, false, false, false, false, true, true, false],
+    empleado: [true, false, true, true, false, false, false, true, false, false, false, false, false, true, false, false],
   };
 
   it("incluye exactamente los permisos definidos", () => {

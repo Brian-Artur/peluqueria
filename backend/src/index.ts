@@ -24,6 +24,13 @@ import { reemplazarHorarioTemporadaRouter } from "./routes/reemplazarHorarioTemp
 import { crearExcepcionRouter } from "./routes/crearExcepcion";
 import { editarExcepcionRouter } from "./routes/editarExcepcion";
 import { eliminarExcepcionRouter } from "./routes/eliminarExcepcion";
+import { obtenerTurnosEmpleadoRouter } from "./routes/obtenerTurnosEmpleado";
+import { crearTurnoRouter } from "./routes/crearTurno";
+import { editarTurnoRouter } from "./routes/editarTurno";
+import { eliminarTurnoRouter } from "./routes/eliminarTurno";
+import { crearExcepcionTurnoRouter } from "./routes/crearExcepcionTurno";
+import { editarExcepcionTurnoRouter } from "./routes/editarExcepcionTurno";
+import { eliminarExcepcionTurnoRouter } from "./routes/eliminarExcepcionTurno";
 
 const app = express();
 // 3100 y no 3000: el 3000 lo usa bot_trading en la misma máquina
@@ -52,6 +59,13 @@ app.use("/api", reemplazarHorarioTemporadaRouter);
 app.use("/api", crearExcepcionRouter);
 app.use("/api", editarExcepcionRouter);
 app.use("/api", eliminarExcepcionRouter);
+app.use("/api", obtenerTurnosEmpleadoRouter);
+app.use("/api", crearTurnoRouter);
+app.use("/api", editarTurnoRouter);
+app.use("/api", eliminarTurnoRouter);
+app.use("/api", crearExcepcionTurnoRouter);
+app.use("/api", editarExcepcionTurnoRouter);
+app.use("/api", eliminarExcepcionTurnoRouter);
 app.use("/api", clientesRouter);
 app.use("/api", citasRouter);
 

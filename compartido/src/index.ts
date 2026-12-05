@@ -12,3 +12,4 @@ export * from "./empleado";
 export * from "./tiempos";
 export * from "./recurso";
 export * from "./horario";
+export * from "./turno";
