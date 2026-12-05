@@ -87,6 +87,13 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 | v9.2 | WhatsApp. |
 | v9.3 | Llamadas. |
 
+**Lo que se espera de los asistentes** (anotado el 05/12/2026). Prioridad: **WhatsApp y teléfono**; quizá también un chat en la propia web del salón.
+
+- Un LLM dialoga con el cliente: qué servicio, cuándo y, si el cliente quiere, con qué empleado.
+- Antes de guardar, **resume la reserva** (por escrito o en voz) y pide un sí explícito.
+- Con el sí, la cita se anota en la BD.
+- Después, **confirmación por WhatsApp** (preferida), SMS o email, al teléfono que dé el cliente o al de su ficha.
+
 ### Más allá
 Estadísticas para el encargado: **productividad y trato de cada empleado** (tiempo real frente a estimado, servicios por día, valoraciones), cancelaciones y no presentados por cliente, ocupación. Zona de espera y cola.
 
@@ -120,3 +127,6 @@ Se deciden de una en una, cuando toque.
 | ¿Alguien en prácticas puede hacer algún servicio sin tutor? | v6.1 |
 | Arrastrar citas: confirmar dnd-kit | v6.7 |
 | Plano: SVG a mano + dnd-kit, o React Flow | v4.8 |
+| ¿Adelantar los asistentes (v9) justo detrás del motor (v6), antes de dinero y gestoría? | Al cerrar v6 |
+| Cita del asistente: ¿queda `solicitada` hasta que la confirme el personal, o el sí del cliente basta para reservarla? | v9.0 |
+| Orden de canales: ¿Telegram como prototipo o directamente WhatsApp? ¿Chat web propio? | v9.0 |
