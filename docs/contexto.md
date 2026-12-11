@@ -2,13 +2,13 @@
 
 > **Este archivo se reescribe, no se amplía.** Solo el estado de ahora. Lo que deja de ser cierto se borra; la historia vive en los tags y commits de Git. Lo estable está en los demás documentos de `docs/`.
 
-Actualizado: **05/12/2026**
+Actualizado: **11/12/2026**
 
 | | |
 |---|---|
-| **Última versión cerrada** | `v4.4.1` (14/10/2026): Horario y Recursos separados a pantalla completa. Antes `v4.4.0` horario del local y `v4.3.0` recursos. |
-| **En curso** | **v4.5: turnos** — decisiones tomadas (vigencia sin solapes, ciclo de 1–2 semanas, excepciones, jornada con avisos, permisos, ficha + cuadro; ver [decisiones.md](decisiones.md)). Backend hecho (turnos, días extra, jornada, máximo y `GET /api/turnos/semana`). Siguiente: parte 2, frontend. |
-| **Siguiente** | v4.5 turnos · v4.6 ausencias · v4.7 bloqueos · v4.8 plano del local · v4.9 incidencias de clientes. Detalle en el roadmap. |
+| **Última versión cerrada** | `v4.5.0` (11/12/2026): turnos de los empleados (vigencia, semanas alternas, días extra), jornada y máximo semanal con avisos, ficha y cuadro semanal. |
+| **En curso** | Nada abierto. Antes de v4.6 toca decidir dónde va el **registro de jornada (fichaje)**: ver decisiones abiertas del roadmap. |
+| **Siguiente** | v4.6 ausencias · v4.7 bloqueos · v4.8 plano del local · v4.9 incidencias de clientes. Detalle en el roadmap. |
 | **Pendiente de mí** | Usuarios demo para desarrollo: `admin`, `encargado`, `recepcion`, `empleado` (contraseña `demo1234`). Crear el usuario real con `npm run crear-usuario`. El despliegue queda aparcado (el Windows de bot_trading va justo). |
 
 ## Para retomar

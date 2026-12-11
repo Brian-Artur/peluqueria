@@ -1,4 +1,4 @@
-# Arquitectura — cómo está construido hoy (v4.4)
+# Arquitectura — cómo está construido hoy (v4.5)
 
 Lo que existe en el código. Lo que vendrá está en [dominio.md](dominio.md); el porqué de cada elección, en [decisiones.md](decisiones.md).
 
@@ -24,12 +24,14 @@ MariaDB 12 en Docker, puerto `127.0.0.1:3305` (solo loopback). Docker solo crea 
 | `usuario`, `sesion` | quien entra en la app y sus sesiones | Rol (admin, encargado, recepción, empleado). La sesión guarda el SHA-256 del token. |
 | `categoria_servicio` | id, nombre, activa | Editable; se desactiva, no se borra. |
 | `empleado` | id, nombre, telefono, email, usuario_id, activo | Quien trabaja en el salón; enlace opcional a un usuario. |
-| `contrato_empleado` | tipo, desde, hasta, tutor_id, empresa | Historial; el vigente no tiene `hasta`. |
+| `contrato_empleado` | tipo, desde, hasta, tutor_id, empresa, jornada_semanal_min | Historial; el vigente no tiene `hasta`. Jornada en minutos por semana (vacía = sin fijar). |
 | `competencia` | empleado_id, servicio_id, nivel, duracion_min, margen_min | Nivel aprendiz / autonomo / experto; duración y margen propios del empleado en ese servicio. |
 | `historial_tiempo` | empleado, servicio, campo, antes, después, usuario, cuándo | Cada cambio de duración o margen. |
 | `tipo_recurso`, `recurso` | tipo editable; recurso con nombre, fuera de servicio + motivo, activo | Butaca 1, Lavacabezas 2… Cada servicio ocupa un tipo (`servicio.tipo_recurso_id`). |
-| `local` | nombre, zona_horaria | Fila única con los datos del salón. |
+| `local` | nombre, zona_horaria, maximo_semanal_min | Fila única con los datos del salón; el máximo semanal por empleado solo sirve para avisar. |
 | `horario_tramo`, `temporada`, `excepcion_horario`, `excepcion_tramo` | tramos por día (general o de temporada), temporadas con fechas, excepciones por fecha | Se resuelve: excepción → temporada activa → general (`GET /api/horario/semana`). |
+| `turno`, `turno_tramo` | empleado, desde, hasta, semanas_ciclo (1 o 2); tramos por semana del ciclo y día (entra, sale) | Sin solapes por empleado. La semana del ciclo se cuenta desde el lunes de `desde`. Un turno empezado solo cambia su `hasta`. |
+| `excepcion_turno`, `excepcion_turno_tramo` | empleado, fecha (única por empleado), motivo; tramos | Días extra: mandan sobre el turno. Solo para trabajar, no para quitar días. |
 | `servicio` | id, nombre, categoria_id, duracion_min, margen_min, dificultad, precio, activo | Catálogo. Cambiarlo no altera citas ya creadas. |
 | `cita` | id, cliente_id, servicio_id, inicio, fin, estado | FK a cliente y servicio. |
 
@@ -56,6 +58,13 @@ Capas: **router** (HTTP + Zod) → **service** (reglas de negocio) → **reposit
 | `POST /api/citas/:id/cancelar` | Transición a `cancelada`. |
 | `POST /api/citas/:id/completar` | Transición a `completada`. |
 
+| `GET /api/empleados/:id/turnos` | Turnos y días extra de un empleado (`turnos:gestionar`). |
+| `POST /api/empleados/:id/turnos`, `PATCH`/`DELETE /api/turnos/:id` | Crear, editar y borrar turnos. Solape → 409; un turno empezado solo cambia su fin y no se borra (409). |
+| `POST /api/empleados/:id/excepciones-turno`, `PATCH`/`DELETE /api/excepciones-turno/:id` | Días extra. Misma fecha para el mismo empleado → 409. |
+| `GET /api/turnos/semana?desde=` | Cuadro: 7 días resueltos por empleado activo (día extra → turno vigente), con `fuera_de_horario`. Solo con `turnos:gestionar`, horas frente a la jornada del contrato y al máximo del salón. Sin `turnos:ver_todos`, solo el empleado enlazado al usuario. |
+
+La tabla no lista todas las rutas de v4 (usuarios, empleados, catálogo, recursos, horario): siguen el mismo patrón de una ruta por caso de uso con su permiso.
+
 - Mover, cancelar y completar solo desde `reservada`. Si no → **409**. Si no existe → **404**. Datos inválidos o JSON mal formado → **400**. Todos los errores responden `{ "error": "mensaje" }`.
 - El pool de mysql2 usa `timezone: "Z"`: los `DATETIME` de la BD están en **UTC**.
 - Errores tipados (`ErrorNoEncontrado`, `ErrorConflicto`) y middleware central, montado el último.
@@ -81,6 +90,8 @@ Calendario semanal en **CSS Grid escrito a mano**. Estilos con **CSS Modules**: 
 | `servicios/` | Catálogo agrupado por categoría y gestión de categorías (admin y encargado). |
 | `horario/`, `recursos/` | Pantallas del salón: horario (general, temporadas, excepciones) y datos del salón; tipos de recurso y recursos. |
 | `empleados/` | Ficha del empleado (datos, historial de contratos, competencias, tiempos e historial de cambios) y cuadro empleados × servicios con avisos de huecos. |
+| `turnos/` | Sección Turnos de la ficha (carga y guarda sus propios datos: turnos con semanas alternas y días extra) y cuadro semanal `/empleados/turnos`. |
+| `horasSemanales.ts` | Horas en pantalla ("37,5") ↔ minutos en la API (2250). |
 | `Calendario.tsx` | Dueño del estado (`citas`, `clientes`, `servicios`, `lunesVisible`, `seleccion`) y de los fetch. |
 | `calendario/CabeceraDias.tsx` | Semana ISO, días con su número y flechas de semana anterior / siguiente. |
 | `calendario/Rejilla.tsx`, `FilaHora.tsx`, `CeldaHora.tsx` | Horas y celdas de una hora. Al pulsar, la franja de 5 min bajo el ratón (resaltada al pasar por encima); marcan la franja seleccionada. |

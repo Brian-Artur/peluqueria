@@ -19,6 +19,7 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 - **v4.2** (14/10/2026, tag `v4.2.0`) — Duraciones y márgenes por empleado y servicio (margen del servicio + del empleado), dificultad del servicio con aviso para aprendices, historial de cambios; solo admin y encargado.
 - **v4.3** (14/10/2026, tag `v4.3.0`) — Recursos físicos: tipos editables, recursos uno a uno (fuera de servicio, bajas) y el tipo que ocupa cada servicio.
 - **v4.4** (14/10/2026, tags `v4.4.0`, `v4.4.1`) — Horario del local con varios tramos por día, temporadas y excepciones; la agenda sigue el horario (avisa fuera de horario); aviso de zona horaria. En `v4.4.1`, Horario y Recursos pasan a pantallas separadas a pantalla completa.
+- **v4.5** (11/12/2026, tag `v4.5.0`) — Turnos: horario semanal de cada empleado con vigencia y sin solapes, ciclo de 1 o 2 semanas, días extra, jornada en el contrato y máximo semanal del salón con avisos (no bloqueos), sección Turnos en la ficha y cuadro semanal `/empleados/turnos` (cada empleado ve solo el suyo).
 
 ## Cómo se numera
 
@@ -30,7 +31,6 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 
 | Subversión | Contenido |
 |---|---|
-| **v4.5** | **Turnos**: qué días y horas trabaja cada empleado (varios tramos por día, como el horario del local). |
 | **v4.6** | **Ausencias**: vacaciones, bajas, formación… por rangos de fechas. |
 | **v4.7** | **Bloqueos por eventos** (bodas…): una franja que inutiliza empleados y/o recursos concretos, con motivo. Avisa de las citas que chocan; no las borra. |
 | **v4.8** | **Plano del local**: salón, recepción, lavado, almacén, caja, zona de tintes y herramientas…, con los recursos colocados. Editor sobre rejilla. La ocupación (qué zona usa cada empleado con su cliente, y su limpieza antes del siguiente) llega en v6.6, cuando las citas tengan empleado y recurso. |

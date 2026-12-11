@@ -68,7 +68,7 @@ cd frontend && npm run build             # tsc -b && vite build
 ## Estructura
 
 ```
-compartido/src/         contratos de la API (cita, cliente, servicio, categoría, empleado, usuario, error), teléfono (E.164) y tabla de permisos
+compartido/src/         contratos de la API (cita, cliente, servicio, categoría, empleado, usuario, horario, turno, error), teléfono (E.164) y tabla de permisos
 backend/src/
   index.ts              arranque y montaje (/health en la raíz, el resto bajo /api)
   db.ts                 pool mysql2
@@ -88,6 +88,7 @@ frontend/src/
   empleados/            pantalla /empleados: ficha, contratos, competencias y /empleados/cuadro
   horario/              pantalla /horario: datos del salón, horario general, temporadas y excepciones
   recursos/             pantalla /recursos: tipos de recurso y recursos (futuro plano del local, v4.8)
+  turnos/               sección Turnos de la ficha del empleado y cuadro semanal /empleados/turnos
   catalogo/             utilidades compartidas del catálogo (agrupar servicios por categoría)
   tipos.ts              reexporta los tipos de compartido + Seleccion (solo de la interfaz)
   peticion.ts           fetch que lanza el mensaje de error del backend y valida la respuesta con su esquema
