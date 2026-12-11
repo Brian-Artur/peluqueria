@@ -68,7 +68,7 @@ cd frontend && npm run build             # tsc -b && vite build
 ## Estructura
 
 ```
-compartido/src/         contratos de la API (cita, cliente, servicio, categoría, empleado, usuario, horario, turno, error), teléfono (E.164) y tabla de permisos
+compartido/src/         contratos de la API (cita, cliente, servicio, categoría, empleado, usuario, horario, turno, ausencia, error), teléfono (E.164) y tabla de permisos
 backend/src/
   index.ts              arranque y montaje (/health en la raíz, el resto bajo /api)
   db.ts                 pool mysql2

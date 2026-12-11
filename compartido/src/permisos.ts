@@ -18,6 +18,7 @@ export const esquemaPermiso = z.enum([
   "turnos:ver",
   "turnos:ver_todos",
   "turnos:gestionar",
+  "ausencias:gestionar",
 ]);
 
 export type Permiso = z.infer<typeof esquemaPermiso>;
@@ -42,6 +43,8 @@ export const rolesPorPermiso: Record<Permiso, Rol[]> = {
   "turnos:ver": ["admin", "encargado", "recepcion", "empleado"],
   "turnos:ver_todos": ["admin", "encargado", "recepcion"],
   "turnos:gestionar": ["admin", "encargado"],
+  // También da acceso al tipo y la nota: una baja es dato de salud y los demás solo ven "Ausente".
+  "ausencias:gestionar": ["admin", "encargado"],
 };
 
 export function puede(rol: Rol, permiso: Permiso): boolean {

@@ -13,3 +13,4 @@ export * from "./tiempos";
 export * from "./recurso";
 export * from "./horario";
 export * from "./turno";
+export * from "./ausencia";
