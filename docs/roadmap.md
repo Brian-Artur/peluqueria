@@ -33,8 +33,9 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 |---|---|
 | **v4.6** | **Ausencias**: vacaciones, bajas, formación… por rangos de fechas. |
 | **v4.7** | **Bloqueos por eventos** (bodas…): una franja que inutiliza empleados y/o recursos concretos, con motivo. Avisa de las citas que chocan; no las borra. |
-| **v4.8** | **Plano del local**: salón, recepción, lavado, almacén, caja, zona de tintes y herramientas…, con los recursos colocados. Editor sobre rejilla. La ocupación (qué zona usa cada empleado con su cliente, y su limpieza antes del siguiente) llega en v6.6, cuando las citas tengan empleado y recurso. |
-| **v4.9** | **Incidencias de clientes**: el encargado anota situaciones problemáticas con un cliente; solo las ven encargado y admin. |
+| **v4.8** | **Registro de jornada (fichaje)**: cada empleado marca entrada, pausas y salida; se compara lo real con lo previsto (turnos, ausencias y bloqueos) y salen las horas extra de verdad. Obligatorio antes de que un salón real use la app; comprobar entonces la normativa vigente y desde qué dispositivo se ficha (tablet del salón o móvil, v5.4). |
+| **v4.9** | **Plano del local**: salón, recepción, lavado, almacén, caja, zona de tintes y herramientas…, con los recursos colocados. Editor sobre rejilla. La ocupación (qué zona usa cada empleado con su cliente, y su limpieza antes del siguiente) llega en v6.6, cuando las citas tengan empleado y recurso. |
+| **v4.10** | **Incidencias de clientes**: el encargado anota situaciones problemáticas con un cliente; solo las ven encargado y admin. |
 
 ## Después (previsión por subversiones)
 
@@ -126,9 +127,8 @@ Se deciden de una en una, cuando toque.
 | ¿El cliente puede elegir empleado o solo expresar preferencia? | v6.1 |
 | ¿Alguien en prácticas puede hacer algún servicio sin tutor? | v6.1 |
 | Arrastrar citas: confirmar dnd-kit | v6.7 |
-| Plano: SVG a mano + dnd-kit, o React Flow | v4.8 |
-| **Registro de jornada (fichaje)**: obligatorio en España; incluye que el empleado marque entradas, salidas y pausas. No está en el roadmap: ¿en qué versión va? | Al cerrar v4.5 |
-| **Horas extra**: cuáles lo son sale de comparar horas reales (fichaje) con la jornada del contrato; pagarlas más o compensarlas con descanso, según convenio, es de nóminas (v8). | Con el fichaje |
+| Plano: SVG a mano + dnd-kit, o React Flow | v4.9 |
+| **Horas extra**: cuáles lo son sale de comparar horas reales (fichaje) con la jornada del contrato; pagarlas más o compensarlas con descanso, según convenio, es de nóminas (v8). | v4.8 (fichaje) |
 | ¿Adelantar los asistentes (v9) justo detrás del motor (v6), antes de dinero y gestoría? | Al cerrar v6 |
 | Cita del asistente: ¿queda `solicitada` hasta que la confirme el personal, o el sí del cliente basta para reservarla? | v9.0 |
 | Orden de canales: ¿Telegram como prototipo o directamente WhatsApp? ¿Chat web propio? | v9.0 |

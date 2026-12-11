@@ -87,7 +87,7 @@ frontend/src/
   servicios/            pantalla /servicios: catálogo y categorías
   empleados/            pantalla /empleados: ficha, contratos, competencias y /empleados/cuadro
   horario/              pantalla /horario: datos del salón, horario general, temporadas y excepciones
-  recursos/             pantalla /recursos: tipos de recurso y recursos (futuro plano del local, v4.8)
+  recursos/             pantalla /recursos: tipos de recurso y recursos (futuro plano del local, v4.9)
   turnos/               sección Turnos de la ficha del empleado y cuadro semanal /empleados/turnos
   catalogo/             utilidades compartidas del catálogo (agrupar servicios por categoría)
   tipos.ts              reexporta los tipos de compartido + Seleccion (solo de la interfaz)
