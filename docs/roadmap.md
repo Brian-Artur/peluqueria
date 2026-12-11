@@ -31,7 +31,7 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 
 | Subversión | Contenido |
 |---|---|
-| **v4.6** | **Ausencias**: vacaciones, bajas, formación… por rangos de fechas. |
+| **v4.6** | **Ausencias**: días completos o una franja de un día, con tipos editables. Mandan sobre turnos y días extra; recepción solo ve "Ausente". Las crea el encargado. Decisiones en [decisiones.md](decisiones.md). |
 | **v4.7** | **Bloqueos por eventos** (bodas…): una franja que inutiliza empleados y/o recursos concretos, con motivo. Avisa de las citas que chocan; no las borra. |
 | **v4.8** | **Registro de jornada (fichaje)**: cada empleado marca entrada, pausas y salida; se compara lo real con lo previsto (turnos, ausencias y bloqueos) y salen las horas extra de verdad. Obligatorio antes de que un salón real use la app; comprobar entonces la normativa vigente y desde qué dispositivo se ficha (tablet del salón o móvil, v5.4). |
 | **v4.9** | **Plano del local**: salón, recepción, lavado, almacén, caja, zona de tintes y herramientas…, con los recursos colocados. Editor sobre rejilla. La ocupación (qué zona usa cada empleado con su cliente, y su limpieza antes del siguiente) llega en v6.6, cuando las citas tengan empleado y recurso. |
@@ -46,7 +46,7 @@ Orden pensado para que cada paso se apoye en el anterior. **No se adelanta traba
 | v5.1 | **Aligerar el paquete** del frontend (pasa de 500 KB, sobre todo por libphonenumber-js): pantallas bajo demanda o metadatos reducidos. |
 | v5.2 | Cargar las citas **por rango de fechas** desde el backend (hoy se traen todas). |
 | v5.3 | **Modo oscuro** sobre las variables de `index.css`. |
-| v5.4 | Vista para **móvil**. |
+| v5.4 | Vista para **móvil**. Con ella, **solicitudes de ausencia** del empleado que el encargado aprueba o rechaza (hasta entonces las apunta el encargado). |
 
 ### v6 — Agenda real y motor de asignación (§6–7 de [dominio.md](dominio.md))
 | | |
