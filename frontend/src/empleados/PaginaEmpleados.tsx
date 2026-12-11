@@ -287,6 +287,7 @@ export default function PaginaEmpleados({ nuevo = false }: Props): ReactElement 
       <div className={styles.herramientas}>
         {puedeGestionar && <Link className={styles.principal} to="/empleados/nuevo">Nuevo empleado</Link>}
         <Link className={styles.enlace} to="/empleados/cuadro">Ver cuadro de competencias</Link>
+        <Link className={styles.enlace} to="/empleados/turnos">Ver cuadro de turnos</Link>
         <label><input type="checkbox" checked={mostrarBajas} disabled={ocupado}
           onChange={(evento) => setMostrarBajas(evento.target.checked)} /> Mostrar de baja</label>
       </div>

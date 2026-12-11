@@ -13,6 +13,7 @@ import PaginaEmpleados from "./empleados/PaginaEmpleados";
 import PaginaHorario from "./horario/PaginaHorario";
 import PaginaRecursos from "./recursos/PaginaRecursos";
 import CuadroCompetencias from "./empleados/CuadroCompetencias";
+import CuadroTurnos from "./turnos/CuadroTurnos";
 
 function App(): ReactElement {
   return (
@@ -36,6 +37,7 @@ function App(): ReactElement {
               <Route path="/empleados" element={<PaginaEmpleados />} />
               <Route path="/empleados/nuevo" element={<PaginaEmpleados nuevo />} />
               <Route path="/empleados/cuadro" element={<CuadroCompetencias />} />
+              <Route path="/empleados/turnos" element={<CuadroTurnos />} />
               <Route path="/empleados/:id" element={<PaginaEmpleados />} />
               <Route path="/usuarios" element={<PaginaUsuarios />} />
               <Route path="/usuarios/nuevo" element={<PaginaUsuarios nuevo />} />

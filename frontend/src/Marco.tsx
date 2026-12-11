@@ -34,6 +34,7 @@ function Marco(): ReactElement {
           {puede("citas:ver") && <NavLink to="/horario" className={styles.enlace}>Horario</NavLink>}
           {puede("citas:ver") && <NavLink to="/recursos" className={styles.enlace}>Recursos</NavLink>}
           {puede("empleados:ver") && <NavLink to="/empleados" className={styles.enlace}>Empleados</NavLink>}
+          {puede("turnos:ver") && <NavLink to="/empleados/turnos" className={styles.enlace}>Turnos</NavLink>}
           {puede("usuarios:gestionar") && <NavLink to="/usuarios" className={styles.enlace}>Usuarios</NavLink>}
         </nav>
         {usuario !== null && (
